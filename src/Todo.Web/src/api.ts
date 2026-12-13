@@ -18,8 +18,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return await response.json() as T
 }
 export const api = {
-  list: () => request<Todo[]>('/api/todos'),
-  create: (data: Pick<TodoInput, 'title' | 'description'>) => request<{ id: string }>('/api/todos', { method: 'POST', body: JSON.stringify(data) }),
-  update: (id: string, data: TodoInput) => request<void>(`/api/todos/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
-  remove: (id: string) => request<void>(`/api/todos/${id}`, { method: 'DELETE' }),
+  list: () => request<Todo[]>('http://localhost:8083/api/todos'),
+  create: (data: Pick<TodoInput, 'title' | 'description'>) => request<{ id: string }>('http://localhost:8083/api/todos', { method: 'POST', body: JSON.stringify(data) }),
+  update: (id: string, data: TodoInput) => request<void>(`http://localhost:8083/api/todos/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  remove: (id: string) => request<void>(`http://localhost:8083/api/todos/${id}`, { method: 'DELETE' }),
 }
