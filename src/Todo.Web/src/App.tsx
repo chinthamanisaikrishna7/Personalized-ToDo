@@ -7,7 +7,6 @@ const dateLabel = (date: string) => {
   const parsed = new Date(date)
   return Number.isNaN(parsed.getTime()) ? '' : new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' }).format(parsed)
 }
-const todayLabel = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
 
 export default function App() {
   const [todos, setTodos] = useState<Todo[]>([])
@@ -75,15 +74,15 @@ export default function App() {
   }
 
   return <div className="app-shell">
-    <header className="topbar">
+    <aside className="brand-rail">
       <a className="brand" href="#top" aria-label="Daymark home"><span className="brand-mark" aria-hidden="true"><span /></span><span>daymark<span className="brand-period">.</span></span></a>
-      <div className="topbar-right"><span className="top-label">A CLEARER DAY, ONE TASK AT A TIME</span><span className="avatar" aria-label="Personal workspace">S</span></div>
-    </header>
+      <div className="rail-caption"><span className="live-dot" /> PERSONAL SPACE</div>
+      <div className="rail-bottom"><span className="rail-line" /><span>Make room<br />for what matters.</span></div>
+    </aside>
     <main className="workspace" id="top">
-      <div className="welcome-row"><div><p className="eyebrow"><span className="live-dot" /> YOUR PERSONAL WORKSPACE</p><p className="today-date">{todayLabel}</p></div><button className="primary add-button" onClick={() => openForm()}><span aria-hidden="true">+</span> New task</button></div>
       <div className="dashboard-grid">
         <section className="list-section" aria-labelledby="tasks-heading">
-          <div className="section-heading"><div><p className="eyebrow muted">YOUR LIST</p><h2 id="tasks-heading">Tasks <span className="count-pill">{todos.length}</span></h2></div><button className="icon-button refresh-button" onClick={() => void load()} disabled={loading || !!busy || saving} aria-label="Refresh tasks" title="Refresh tasks"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 7a6.5 6.5 0 0 0-11-2L3 7m0 0V3m0 4h4m-3 6a6.5 6.5 0 0 0 11 2l2-2m0 0v4m0-4h-4" /></svg></button></div>
+          <div className="section-heading"><div><p className="eyebrow muted">YOUR LIST</p><h2 id="tasks-heading">Tasks <span className="count-pill">{todos.length}</span></h2></div><div className="heading-actions"><button className="icon-button refresh-button" onClick={() => void load()} disabled={loading || !!busy || saving} aria-label="Refresh tasks" title="Refresh tasks"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 7a6.5 6.5 0 0 0-11-2L3 7m0 0V3m0 4h4m-3 6a6.5 6.5 0 0 0 11 2l2-2m0 0v4m0-4h-4" /></svg></button><button className="primary add-button" onClick={() => openForm()}><span aria-hidden="true">+</span> New task</button></div></div>
           <div className="toolbar"><div className="tabs" role="tablist" aria-label="Filter tasks">{(['all', 'active', 'completed'] as const).map(item => <button role="tab" key={item} className={filter === item ? 'selected' : ''} aria-selected={filter === item} onClick={() => setFilter(item)}>{item === 'all' ? 'All tasks' : item === 'active' ? 'To do' : 'Completed'} <span>{item === 'all' ? todos.length : item === 'active' ? remaining : completed}</span></button>)}</div><label className="search"><span className="search-icon" aria-hidden="true" /><span className="sr-only">Search tasks</span><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Find a task" /></label></div>
           {error && !formOpen && <div className="alert" role="alert"><span>{error}</span><button onClick={() => setError('')} aria-label="Dismiss error">×</button></div>}
           {notice && <p className="notice" role="status"><span>✓</span>{notice}</p>}
